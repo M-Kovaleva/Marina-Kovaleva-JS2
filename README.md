@@ -1,140 +1,156 @@
-# Social Media Application
-
-Social media platform where users can share posts with images and follow other users
-
-Built as a **Single Page Application (SPA)** using the Noroff API.
-
-## Branches
-
-| Branch | Description |
-|--------|-------------|
-| `main` | Production branch |
-| `css-frameworks` | CSS Frameworks assignment (Tailwind CSS) |
-
-## Live Demo
-
-[View live demo](https://marina-kovaleva-js2.vercel.app/)
-
-## Pages
-- Home/feed
-- Login
-- Register
-- Single Post
-- Create Post
-- Profile
-
+# Social App
+ 
+A social media single-page application where users share posts with images and follow each other. Built with Vanilla JavaScript and Tailwind CSS on the Noroff Social API.
+ 
+![Social App feed page](./docs/screenshot.webp)
+ 
+## Links
+ 
+- **Live site:** [marina-kovaleva-js2.vercel.app](https://marina-kovaleva-js2.vercel.app/)
+- **Repository:** [github.com/M-Kovaleva/marina-kovaleva-js2](https://github.com/M-Kovaleva/marina-kovaleva-js2)
+- **CSS Frameworks pull request:** [PR #1](https://github.com/M-Kovaleva/marina-kovaleva-js2/pull/1)
+ 
+## About the project
+ 
+The app was first built for the JavaScript 2 course with plain CSS. For the CSS Frameworks course it was restyled with Tailwind CSS 4 in the `css-framework` branch: mobile-first layout, a dark mode toggle and reusable component classes. The branch was merged into `main` in December 2026, so the live site now shows the Tailwind version.
+ 
 ## Features
-- Register new user
-- Login user
-- View all posts
-- View a single post
-- Create post
-- Edit own post
-- Delete own post
-- View posts of a specific user
-- Follow / unfollow user
+ 
+- Register with a `@stud.noroff.no` email, log in and log out
+- View the feed of all posts with pagination
 - Search posts
-- View own profile
-- Dark mode toggle with localStorage persistence
-- Mobile-first responsive design
-- Hamburger menu for mobile navigation
-
-## Known Issues
-- Search uses client-side filtering 
-- Create button instead of Save button at the editing post
-- Alerts instead of toasts
-
-## Future Improvements
-- Reaction system (likes etc.)
-- Comments creation
-- Edit own profile
-
-## Tech Stack
-- Vanilla JavaScript 
-- HTML 
-- Tailwind CSS 4.2.2
-- Noroff Social API (https://v2.api.noroff.dev)
-
-### Tooling
-- Vite
-- Tailwind CSS CLI
-- ESLint + Prettier
-- Vercel for deployment
-
-### Architecture
-- SPA Router
-- Modular component structure
-
-## Architecture Overview
-
-```bash
-.
-├── AI_Log.md
-├── README.md
-├── dist
-│   ├── assets
-│   │   ├── index-BzJIo3Oh.js
-│   │   └── index-ClGaDma-.css
-│   └── index.html
-├── eslint.config.js
-├── index.html
-├── jest.config.js
-├── package-lock.json
-├── package.json
-├── src
-│   ├── css
-│   │   ├── input.css
-│   │   └── tailwind.css
-│   └── js
-│       ├── api
-│       │   └── apiClient.js
-│       ├── auth
-│       │   ├── loginHandler.js
-│       │   ├── registerHandler.js
-│       │   └── storage.js
-│       ├── components
-│       │   ├── Nav.js
-│       │   └── PostCard.js
-│       ├── handlers
-│       │   ├── createPostHandler.js
-│       │   ├── feedHandler.js
-│       │   ├── postHandler.js
-│       │   ├── profileHandler.js
-│       │   └── searchHandler.js
-│       ├── main.js
-│       ├── router
-│       │   └── router.js
-│       ├── tests
-│       │   ├── Home.test.js
-│       │   ├── storage.test.js
-│       │   └── validation.test.js
-│       ├── utils
-│       │   ├── theme.js
-│       │   ├── ui.js
-│       │   └── validation.js
-│       └── views
-│           ├── AbstractView.js
-│           ├── CreatePost.js
-│           ├── Home.js
-│           ├── Login.js
-│           ├── NotFound.js
-│           ├── Post.js
-│           ├── Profile.js
-│           └── Register.js
-├── vercel.json
-└── vite.config.js
+- View a single post
+- Create, edit and delete your own posts
+- View other users' profiles and their posts
+- Follow and unfollow users
+- Dark mode toggle, saved in `localStorage`
+- Mobile-first responsive layout with a hamburger menu
+ 
+## Pages
+ 
+| Page | Route |
+| --- | --- |
+| Feed | `/` |
+| Single post | `/post/:id` |
+| Create / edit post | `/create` |
+| Profile | `/profile`, `/profile/:name` |
+| Login | `/login` |
+| Register | `/register` |
+| Not found | any unknown route |
+ 
+## Built with
+ 
+- Vanilla JavaScript (ES modules)
+- HTML
+- [Tailwind CSS 4](https://tailwindcss.com/) with the Tailwind CLI
+- [Vite](https://vite.dev/)
+- [Noroff Social API v2](https://docs.noroff.dev/docs/v2)
+- Jest + jsdom for tests
+- ESLint + Prettier (with `prettier-plugin-tailwindcss`)
+- Vercel for hosting
+ 
+## Project structure
+ 
 ```
-
-## Installation
-
-- Clone the repository: bash git clone https://github.com/M-Kovaleva/marina-kovaleva-js2
-- Open the repository: bash cd marina-kovaleva-js2
-- Install dependencies: bash npm install
-- Run development server: bash npm run dev
-- Run Tailwind in watch mode: bash npm run tw:dev
-
+src/
+├── css/
+│   ├── input.css        — Tailwind source: theme, dark mode, component classes
+│   └── tailwind.css     — compiled CSS (generated by npm run tw:build)
+└── js/
+    ├── api/             — API client
+    ├── auth/            — login, register and localStorage helpers
+    ├── components/      — Nav and PostCard
+    ├── handlers/        — page logic (feed, post, profile, create post, search)
+    ├── router/          — client-side SPA router
+    ├── tests/           — Jest tests
+    ├── utils/           — theme, UI and validation helpers
+    └── views/           — one .js + one .html file per page
+```
+ 
+Each page in `views/` has its markup in its own `.html` file. The `.js` file imports it with Vite's `?raw` import, so the HTML gets syntax highlighting and Prettier formatting:
+ 
+```js
+import loginHtml from "./Login.html?raw";
+```
+ 
+## Getting started
+ 
+### Prerequisites
+ 
+- Node.js
+- npm
+ 
+### Installation
+ 
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/M-Kovaleva/marina-kovaleva-js2.git
+   ```
+2. Go to the project folder:
+   ```bash
+   cd marina-kovaleva-js2
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+ 
+### Running the project
+ 
+```bash
+npm run dev
+```
+ 
+Open the local address shown in the terminal (usually `http://localhost:5173`).
+ 
+To change styles, run Tailwind in watch mode in a second terminal:
+ 
+```bash
+npm run tw:dev
+```
+ 
+The compiled `src/css/tailwind.css` is committed, because Vercel only runs `vite build`. Run `npm run tw:build` before committing style changes.
+ 
+## Available scripts
+ 
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start the Vite dev server |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Preview the production build |
+| `npm run tw:dev` | Compile Tailwind CSS in watch mode |
+| `npm run tw:build` | Compile and minify Tailwind CSS |
+| `npm test` | Run the Jest tests |
+| `npm run lint` | Check the code with ESLint |
+| `npm run format` | Format JS, CSS and HTML with Prettier |
+ 
+## Improvements (Portfolio 2, December 2026)
+ 
+| Improvement | Commit |
+| --- | --- |
+| Merged the Tailwind version into `main`, so the live site shows it | [3ef7541](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/3ef75411c626b303878993b989e14502e8d3cf6f) |
+| Navbar text no longer wraps on very narrow screens | [792a7d0](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/792a7d0d0eb7080b6f9cf2c371ccbc5d62615e1d) |
+| Home view tests now check ids, labels and text instead of CSS classes | [8febf5b](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/8febf5b5800a9412df8cc772c724dd0892fec72d) |
+| Search input has an accessible name; pagination is a `nav` landmark | [e7336c4](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/e7336c465e272756ca1a8ab7bcee3b3ecbb25099) |
+| Page templates moved from JavaScript strings into `.html` files | [b4c1108](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/b4c1108), [9b5f7b2](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/9b5f7b2), [269147b](https://github.com/M-Kovaleva/marina-kovaleva-js2/commit/269147b) |
+ 
+## Known issues
+ 
+- Search filters posts on the client, not through the API
+- The edit form shows a Create button instead of Save
+- Messages use browser alerts instead of toasts
+ 
+## Future improvements
+ 
+- Reactions and comments
+- Edit own profile
+- Toast messages instead of alerts
+ 
+## Author
+ 
+Marina Kovaleva — [GitHub](https://github.com/M-Kovaleva) · [owlet.savvina@gmail.com](mailto:owlet.savvina@gmail.com)
+ 
 ## License
-This project was created for educational purposes at Noroff.
-
-## Contact
-Marina Kovaleva - owlet.savvina@gmail.com
+ 
+Created for educational purposes at Noroff.
+ 
