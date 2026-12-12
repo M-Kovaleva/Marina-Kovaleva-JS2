@@ -2,8 +2,6 @@
  
 A social media single-page application where users share posts with images and follow each other. Built with Vanilla JavaScript and Tailwind CSS on the Noroff Social API.
  
-![Social App feed page](./docs/screenshot.webp)
- 
 ## Links
  
 - **Live site:** [marina-kovaleva-js2.vercel.app](https://marina-kovaleva-js2.vercel.app/)
