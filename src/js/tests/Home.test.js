@@ -87,6 +87,11 @@ describe("Home.js - Feed View", () => {
       expect(input.placeholder).toBe("Search posts...");
     });
 
+    it("should give the search input an accessible name", () => {
+      const input = view.querySelector("#search-form input");
+      expect(input.getAttribute("aria-label")).toBe("Search posts");
+    });
+
     it("should have a submit button with an accessible name", () => {
       const button = view.querySelector('#search-form button[type="submit"]');
       expect(button).not.toBeNull();
@@ -112,6 +117,10 @@ describe("Home.js - Feed View", () => {
   // Pagination
 
   describe("Pagination", () => {
+    it("should be a labelled navigation landmark", () => {
+      const pagination = view.querySelector('nav[aria-label="Pagination"]');
+      expect(pagination).not.toBeNull();
+    });
     it("should have previous and next buttons with accessible names", () => {
       const prev = view.querySelector("#prev-page-btn");
       const next = view.querySelector("#next-page-btn");

@@ -16,6 +16,7 @@ export default class Home extends AbstractView {
             type="search"
             name="search"
             placeholder="Search posts..."
+            aria-label="Search posts"
             class="input-field flex-1"
           />
           <button 
@@ -43,13 +44,13 @@ export default class Home extends AbstractView {
         <section id="feed" class="feed-section space-y-6"></section>
 
         <!-- Pagination -->
-        <div class="flex items-center justify-center gap-6 mt-10 pt-6 border-t border-stone-200 dark:border-stone-700" aria-label="Pagination">
+        <nav class="flex items-center justify-center gap-6 mt-10 pt-6 border-t border-stone-200 dark:border-stone-700" aria-label="Pagination">
           <button id="prev-page-btn" class="btn-pagination" aria-label="Previous page">←</button>
           <span id="page-info" class="text-sm font-medium text-stone-500 dark:text-stone-400">
             Page 1
           </span>
           <button id="next-page-btn" class="btn-pagination" aria-label="Next page">→</button>
-        </div>
+        </nav>
       </section>
     `;
   }
