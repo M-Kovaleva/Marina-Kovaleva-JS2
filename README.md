@@ -1,6 +1,10 @@
 # Social App
  
 A social media single-page application where users share posts with images and follow each other. Built with Vanilla JavaScript and Tailwind CSS on the Noroff Social API.
+
+## Screenshot
+
+![Social App: a post page in light mode on desktop and the feed in dark mode on mobile](./public/social-app-readme.webp)
  
 ## Links
  
