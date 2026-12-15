@@ -129,8 +129,11 @@ export function createPostCard(post, options = {}) {
   if (post.media?.url) {
     const imageWrapper = document.createElement("div");
     // Mobile: no margin, sm: small margin, md: more margin
-    imageWrapper.className =
-      "overflow-hidden rounded-none sm:mx-2 sm:rounded-lg md:mx-4 md:rounded-xl";
+    // No header above: add the same margin on top as on the sides
+    const hasHeader = showAuthor || showActions;
+    imageWrapper.className = `overflow-hidden rounded-none sm:mx-2 sm:rounded-lg md:mx-4 md:rounded-xl ${
+      hasHeader ? "" : "sm:mt-2 md:mt-4"
+    }`;
 
     const img = document.createElement("img");
     img.src = post.media.url;
