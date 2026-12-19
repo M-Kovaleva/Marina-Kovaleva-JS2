@@ -126,7 +126,7 @@ The compiled `src/css/tailwind.css` is committed, because Vercel only runs `vite
 | `npm run lint` | Check the code with ESLint |
 | `npm run format` | Format JS, CSS and HTML with Prettier |
  
-## Improvements (Portfolio 2, December 2026)
+## Improvements (December 2026)
  
 | Improvement | Commit |
 | --- | --- |
